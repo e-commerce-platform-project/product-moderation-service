@@ -1,4 +1,24 @@
+server:
+  port: 0
+
 spring:
+  application:
+    name: request-moderation-service
+
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    producer:
+      acks: all
+    consumer:
+      auto-offset-reset: earliest
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL}
